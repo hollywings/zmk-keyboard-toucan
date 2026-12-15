@@ -1,0 +1,31 @@
+/*
+ * Blank-screen variant of the toucan_pet shield.
+ *
+ * The left half's display is a Sharp LS0xx memory LCD. Simply leaving the
+ * driver out is not enough to blank it: the panel retains the last drawn
+ * image (the Toucan bird graphics) and, without periodic VCOM inversion,
+ * slowly degrades into a corrupted ghost.
+ *
+ * This shield instantiates the in-tree Zephyr ls0xx driver only:
+ *   - driver init sends the CLEAR command, so the panel boots blank, and
+ *   - with serial-vcom-inversion, the driver's VCOM thread keeps issuing
+ *     VCOM inversion commands over SPI so the panel stays healthy.
+ *
+ * Unlike toucan_pet, no zephyr,display chosen node is set and no status
+ * screen is registered, so nothing ever draws: the display stays blank
+ * at all times.
+ */
+
+&nice_view_spi {
+    status = "okay";
+
+    ls0xx@0 {
+        compatible = "sharp,ls0xx";
+        spi-max-frequency = <1000000>;
+        reg = <0>;
+        width = <144>;
+        height = <168>;
+        serial-vcom-inversion;
+        serial-vcom-interval = <33>;
+    };
+};

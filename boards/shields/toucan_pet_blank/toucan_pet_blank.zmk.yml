@@ -1,0 +1,8 @@
+file_format: "1"
+id: toucan_pet_blank
+name: Toucan Pet Blank
+type: shield
+url: https://github.com/hollywings/zmk-keyboard-toucan
+requires: [nice_view_header]
+features:
+  - display
