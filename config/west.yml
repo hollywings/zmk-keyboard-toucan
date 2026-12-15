@@ -22,7 +22,12 @@ manifest:
       path: modules/zmk-dongle-screen-engine
     - name: zdse-themes
       remote: hitsmaxft
-      revision: main
+      # Pinned to the last revision compatible with engine v1.4.1
+      # (4-argument DTE_THEME_RASTER_ADAPTER). Themes main moved to the
+      # region-capable 5-argument adapter on 2026-10-17, which requires a
+      # newer unreleased engine. Revisit when the engine tags a release
+      # with region-capable render backends.
+      revision: 233e3825dc45970139c9a7b0b2732152c31bfb81
       path: modules/zdse-themes
   self:
     path: config
