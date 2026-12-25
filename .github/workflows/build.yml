@@ -1,6 +1,19 @@
 name: Build ZMK firmware
-on: [push, pull_request, workflow_dispatch]
+on:
+  # Feature branches build once via their pull_request; build pushes only
+  # for the default branch so each commit to a PR doesn't run the whole
+  # 4-target matrix twice (push event + pull_request event).
+  push:
+    branches: [main, cornix-yads]
+  pull_request:
+  workflow_dispatch:
+
+# Only keep the latest run per branch; superseded runs are cancelled so
+# rapid pushes don't queue redundant matrix builds.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
-    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@main
