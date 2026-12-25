@@ -26,6 +26,10 @@
         width = <144>;
         height = <168>;
         serial-vcom-inversion;
-        serial-vcom-interval = <33>;
+        /* 1 Hz VCOM inversion: the Zephyr binding's default and the minimum
+         * Sharp recommends to avoid DC-biasing the panel. The 33 ms used by
+         * upstream nice!view is tuned for an actively drawn screen; here the
+         * panel is always blank, so waking the SoC 30x/second is pure waste. */
+        serial-vcom-interval = <1000>;
     };
 };
